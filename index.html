@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>CPPT Mobile + Google Drive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f4f6;color:#111827}
+header{background:#2563eb;color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;position:sticky;top:0;z-index:5}h1{margin:0;font-size:21px}.sub{font-size:12px;opacity:.9;margin-top:3px}
+main{max-width:820px;margin:auto;padding:12px 12px calc(24px + env(safe-area-inset-bottom))}.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #0001}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+label{display:block;font-weight:700;font-size:12px;margin:9px 0 4px}input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:9px;font-size:14px;background:#fff}textarea{min-height:72px;resize:vertical}
+button{border:0;border-radius:9px;padding:10px 12px;font-weight:700;cursor:pointer}.primary{background:#2563eb;color:#fff}.secondary{background:#e5e7eb}.danger{background:#fee2e2;color:#991b1b}.green{background:#dcfce7;color:#166534}.orange{background:#ffedd5;color:#9a3412}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.patient-type-badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;margin-left:5px}.bulkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:9px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px}.bulkbar .selected-count{font-size:12px;color:#374151;font-weight:700}.select-box{width:20px;height:20px;accent-color:#2563eb;flex:0 0 auto}.tabs{display:flex;gap:7px;margin-bottom:10px;overflow:auto}.tabs button{white-space:nowrap}
+.patient{border:1px solid #e5e7eb;border-radius:11px;padding:0;margin:8px 0;overflow:hidden;background:#fff}.patient.done{border-left:5px solid #16a34a}.patient-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}.patient-head:hover{background:#f9fafb}.patient-arrow{font-size:18px;color:#6b7280;min-width:24px;text-align:center}.patient-summary{padding:0 12px 10px}.patient-screen-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"age dpjp" "hplus ttv" "assess ttv" "plan ttv";gap:10px 20px;margin-top:7px;align-items:start}.screen-item{font-size:12px;line-height:1.35;min-width:0}.screen-age{grid-area:age}.screen-hplus{grid-area:hplus}.screen-dpjp{grid-area:dpjp}.screen-ttv{grid-area:ttv}.screen-assess{grid-area:assess}.screen-plan{grid-area:plan}.screen-label{font-size:10px;color:#6b7280;font-weight:700;text-transform:uppercase}.screen-value{font-weight:600;color:#111827;white-space:pre-wrap;word-break:break-word}.patient-detail{display:none;border-top:1px solid #e5e7eb;background:#fafafa;padding:12px}.patient.open .patient-detail{display:block}.patient.open .patient-arrow{transform:rotate(180deg)}
+.bed{font-weight:800;color:#2563eb}.muted{color:#6b7280;font-size:12px}.status{font-size:12px;padding:5px 8px;border-radius:20px;background:#eff6ff;color:#1d4ed8}.today-badge{font-size:12px;color:#374151;background:#f3f4f6;border-radius:8px;padding:5px 8px;margin-top:6px;display:inline-block}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.detail-label{font-size:11px;color:#6b7280;font-weight:700}.detail-value{font-size:14px;white-space:pre-wrap}.detail-full{margin-top:9px}.mini-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.mini-photo img{width:100%;max-height:180px;object-fit:contain;border:1px solid #ddd;border-radius:8px;background:#fff}.inline-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+pre{white-space:pre-wrap;font-family:Arial,sans-serif;line-height:1.5;margin:0}.hidden{display:none}.drugbox{max-height:55vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e5e7eb;border-radius:10px;padding:0 9px;margin-top:10px}.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.camera-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.camera-modal{position:fixed;inset:0;background:#000c;z-index:100;display:none;align-items:center;justify-content:center;padding:15px}.camera-modal.show{display:flex}.camera-box{width:min(600px,100%);background:#fff;border-radius:14px;padding:12px}.camera-video{width:100%;max-height:65vh;object-fit:cover;border-radius:10px;background:#000}.camera-controls{display:flex;gap:7px;justify-content:center;margin-top:9px}.camera-controls button{flex:1}.photo-zoom-modal{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:200;display:none;align-items:center;justify-content:center;overflow:hidden}.photo-zoom-modal.show{display:flex}.photo-zoom-image{max-width:94vw;max-height:88vh;object-fit:contain;transform-origin:center;transition:transform .15s ease;touch-action:none;user-select:none;-webkit-user-select:none}.photo-zoom-toolbar{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:202;display:flex;gap:6px}.photo-zoom-toolbar button{background:#fff;color:#111;font-size:18px;min-width:42px;height:42px;padding:5px}.photo-zoom-hint{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;font-size:12px;opacity:.85}.photo-card{border:1px solid #e5e7eb;border-radius:11px;padding:10px}.photo-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.thumb{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb}.photo-item{border:1px solid #e5e7eb;border-radius:9px;padding:7px}.photo-name{font-size:12px;font-weight:700;margin:5px 0}.photo-actions{display:flex;gap:5px}.photo-actions button{padding:6px 8px;font-size:11px}.drugrow{display:flex;gap:7px;align-items:center;border-bottom:1px solid #eee;padding:9px 0}.drugrow span{flex:1;min-width:0;word-break:break-word}
+</style>
+</head>
+<body>
+<header><h1>CPPT Mobile</h1><div class="sub">Pasien • obat • CPPT • Google Drive • iPhone</div></header>
+<main>
+<div class="card">
+<b>Google Drive</b>
+<div id="driveStatus" class="muted" style="margin-top:5px">Belum dikonfigurasi.</div>
+<label>URL Google Apps Script Web App</label>
+<input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec">
+<div class="actions">
+<button class="primary" onclick="saveApi()">Simpan URL</button>
+<button class="green" onclick="syncToDrive()">Simpan/Backup ke Google Drive</button>
+<button class="secondary" onclick="loadFromDrive()">Ambil dari Google Drive</button>
+</div>
+<small class="muted">Pada koneksi pertama, Google dapat meminta izin akses Drive.</small>
+</div>
+
+<div class="tabs">
+<button class="primary" onclick="showTab('patients')">Pasien</button>
+<button class="secondary" onclick="showTab('form')">Input CPPT</button>
+<button class="secondary" onclick="showTab('drugs')">Database Obat</button>
+</div>
+
+<section id="patients"><div class="card">
+<div class="phead"><b>Daftar Pasien</b><span id="count" class="muted"></span></div><div class="muted" style="margin:6px 0 0">Tap kartu pasien untuk membuka detail.</div>
+<div class="actions"><button class="primary" onclick="newPatient()">+ Pasien Baru</button><button class="green" onclick="copyAll()">Copy Semua CPPT</button></div>
+<div class="row" style="margin-top:9px">
+  <div><label>Urutkan</label>
+    <select id="sortPatients" onchange="renderPatients()">
+      <option value="bed-asc">Kamar/Bed ↑</option>
+      <option value="bed-desc">Kamar/Bed ↓</option>
+      <option value="none">Urutan default</option>
+    </select>
+  </div>
+  <div><label>Cari</label>
+    <input id="search" placeholder="Cari nama atau bed..." oninput="renderPatients()">
+  </div>
+</div>
+<div class="bulkbar">
+  <button class="secondary" onclick="toggleSelectAll()">Pilih Semua</button>
+  <button class="danger" id="deleteSelectedBtn" onclick="deleteSelectedPatients()" disabled>Hapus Terpilih</button>
+  <span class="selected-count" id="selectedCount">0 dipilih</span>
+</div>
+<div id="patientList"></div>
+</div></section>
+
+<section id="form" class="hidden"><div class="card">
+<div class="phead"><b id="formTitle">Pasien Baru</b><button class="secondary" onclick="showTab('patients')">Kembali</button></div>
+<input type="hidden" id="editId">
+<label>Bed</label><input id="bed" placeholder="K1B1">
+<label>Status Pasien</label>
+<select id="patientType">
+  <option value="utama">Utama</option>
+  <option value="raber">Raber</option>
+  <option value="konsul">Konsul</option>
+</select>
+<label>Nama / Umur / H+</label><input id="patient" placeholder="Sofyan Hasan/72 thn/H+3">
+<label>DPJP (Dokter Penanggung Jawab Pelayanan)</label><input id="dpjp" placeholder="dr. Nama, Sp.PD">
+<div class="row">
+  <div><label>Hari CPPT</label>
+    <select id="cpptDay">
+      <option>Minggu</option><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option>
+    </select>
+  </div>
+  <div><label>Tanggal CPPT</label><input id="cpptDate" type="date"></div>
+</div>
+<div class="muted" style="margin-top:5px">Hari otomatis mengikuti tanggal, tetapi bisa diubah manual sesuai kebutuhan.</div>
+<div id="todayDisplay" class="today-badge"></div>
+<label>S/ Subjective</label><textarea id="s"></textarea>
+<label>O/ Objective</label><textarea id="o" placeholder="Tulis pemeriksaan fisik/temuan objektif lainnya"></textarea>
+<div class="row3"><div><label>TD</label><input id="bp"></div><div><label>HR</label><input id="hr"></div><div><label>RR</label><input id="rr"></div></div>
+<div class="row"><div><label>SpO₂</label><input id="spo2"></div><div><label>T</label><input id="temp"></div></div>
+<div><label>KGD</label><input id="kgd" placeholder="mg/dL"></div>
+<label>A/ Assessment</label><textarea id="a"></textarea>
+<div class="card" style="margin:12px 0 0;padding:11px;background:#f9fafb">
+<b>📷 Foto Lab & Radiologi</b>
+<div class="muted" style="margin-top:4px">Foto tersimpan di perangkat/browser ini. Bisa ambil dari kamera iPhone atau galeri.</div>
+<div class="photo-grid">
+  <div class="photo-card">
+    <label>Foto Lab</label>
+    <div class="camera-actions">
+      <button type="button" class="primary" onclick="openCamera('lab')">📷 Foto Langsung</button>
+      <button type="button" class="secondary" onclick="$('labPhoto').click()">🖼️ Galeri</button>
+    </div>
+    <input id="labPhoto" type="file" accept="image/*" multiple style="display:none">
+    <div id="labPhotos" class="photo-list"></div>
+  </div>
+  <div class="photo-card">
+    <label>Foto Radiologi</label>
+    <div class="camera-actions">
+      <button type="button" class="primary" onclick="openCamera('rad')">📷 Foto Langsung</button>
+      <button type="button" class="secondary" onclick="$('radPhoto').click()">🖼️ Galeri</button>
+    </div>
+    <input id="radPhoto" type="file" accept="image/*" multiple style="display:none">
+    <div id="radPhotos" class="photo-list"></div>
+  </div>
+</div>
+</div>
+<label>Notes</label><textarea id="notes" placeholder="Catatan tambahan pasien"></textarea>
+<label>Plan / Rencana</label>
+<textarea id="rencana" placeholder="Tulis rencana tata laksana, pemeriksaan, monitoring, dll."></textarea>
+<label>Obat — ketik shortcut untuk melihat saran</label>
+<div class="autocomplete-wrap">
+<textarea id="p" placeholder="Ketik: ceftri&#10;furo&#10;clopi" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+<div id="suggestions" class="suggestions"></div>
+</div>
+<div class="muted" style="margin-top:5px">Contoh: ketik <b>ceftri</b> → pilih <b>Ceftriaxone 1 gr vial/12 jam</b>.</div>
+<div class="actions"><button class="primary" onclick="savePatient()">Simpan Pasien</button><button class="green" onclick="previewCurrent()">Preview</button><button class="secondary" onclick="resetForm()">Kosongkan</button></div>
+</div><div class="card"><b>Preview CPPT</b><pre id="preview">Belum ada preview.</pre><div class="actions"><button class="green" onclick="copyCurrent()">Copy CPPT</button></div></div></section>
+
+<section id="drugs" class="hidden"><div class="card">
+<b>Database Obat</b><div class="muted">Shortcut obat tersimpan lokal dan ikut sinkron saat disimpan ke Drive.</div>
+<div class="row"><div><label>Shortcut</label><input id="drugKey" placeholder="ceftri"></div><div><label>Nama + dosis + frekuensi</label><input id="drugVal" placeholder="Ceftriaxone 1 gr vial/12 jam"></div></div>
+<div class="actions"><button class="primary" onclick="addDrug()">Tambah/Update</button></div><input id="drugSearch" placeholder="Cari shortcut/nama obat..." oninput="renderDrugs()" style="margin-top:9px"><div class="drugbox"><div id="drugList"></div></div>
+</div></section>
+</main>
+
+<script>
+const defaults={
+ceftri:"Ceftriaxone 1 gr vial/12 jam",
+omep:"Omeprazole 40 mg vial/12 jam",
+ondan:"Ondansetron 4 mg amp/12 jam",
+ranit:"Ranitidine 50 mg 2 mL amp/12 jam",
+ketorol:"Ketorolac 30 mg amp/12 jam/8 jam",
+mecobal:"Mecobalamin 500 mg amp/12 jam",
+citicol:"Citicolin 250 mg/500 mg amp/12 jam",
+dex:"Dexamethasone 5 mg amp/12 jam",
+manitol:"Manitol 125 cc/250 cc amp/hari",
+norages:"Norages amp/12 jam",
+santagesik:"Santagesik 2 mL amp/12 jam",
+cefotax:"Cefotaxim 1 gr vial/12 jam",
+kalnex:"Kalnex /12 jam",
+sohobion:"Sohobion amp/H",
+aminofluid:"Drip Aminofluid/H",
+novalgin:"Novalgin /12 jam",
+diazepam:"Diazepam 2 mL amp (k/p)",
+tramadol:"Drip Tramadol 50 mg amp/8 jam",
+metoclop:"Metoclopramide HCl 10 mg 2 mL amp/8 jam",
+furo:"Furosemide 20 mg 2 mL amp/hari",
+gent:"Gentamicin 2 mL amp",
+paracetamol:"Drip Paracetamol 1 gr 100 mL/12 jam",
+aminophylline:"Aminophylline 240 mg/10 mL amp",
+ca_gluconate:"Calcium gluconate 10 mL amp",
+tranex:"Tranexamic acid 250 mg 5 mL amp",
+mero:"Meropenem 1 gr vial",
+phenobarb:"Phenobarbital 1 mL amp",
+atropin:"Atropine sulfate 0,25 mg amp",
+neo_k:"Neo K amp 2 mg amp",
+viccilin:"Viccilin 1,5 gr vial",
+salbutamol:"Salbutamol 2,5 mg amp",
+antrain:"Antrain (Metamizole sodium) 1 gr 2 mL amp",
+metilpred:"Metilprednisolone 125 mg 2 mL amp",
+diphen:"Diphenhydramine HCl 10 mg 1 mL amp",
+cefix:"Cefixime 2x100 mg",
+metro:"Metronidazole 3x500 mg",
+para:"Paracetamol 3x500 mg",
+neurodex:"Neurodex 2x100 mg",
+bicnat:"Bicnat 2x500 mg",
+curcuma:"Curcuma 2x20 mg",
+dulcolax:"Dulcolax 2x5 mg",
+diaform:"Diaform 2x1",
+glimepirid:"Glimepirid 1x1",
+metformin:"Metformin 2x1",
+nac:"N. acetyl 3x200 mg",
+cetirizine:"Cetrizine 1x10 mg",
+gabapentin:"Gabapentin 100 mg",
+methyl_oral:"Methilprednisolon 2x4 mg",
+lansop:"Lansoprazole 2x30 mg",
+domper:"Domperidon 2x10 mg",
+eperison:"Eperison HCl 2x1",
+amlod:"Amlodipin 1x5 mg/10 mg",
+candes:"Candesartan 1x16 mg",
+prop:"Propanolol 1x2,5/10 mg",
+thyrozol:"Thyrozol 1x5/10 mg",
+alpraz:"Alprazolam 0,25 mg 0-0-1",
+pregab:"Pregabalin 1x25/75 mg",
+fitbon:"Fitbon 1x1",
+betahistin:"Betahistine 2x6 mg",
+alpentin:"Alpentin 1/2x100 mg",
+risperidon:"Resperidone 2x2 mg",
+bangetol:"Bangetol 200 mg 2x1/2 tab (carbamazepine?)",
+clopi:"Clopidogrel bisulfate 75 mg",
+sucralfate:"Sucralfate syr fls 3 x C1",
+lactose:"Lactose syr fls 3 x C1",
+ventolin:"Ventolin resp No. II (S pro nebul)",
+fucilex:"Fucilex cream/zalf",
+rl:"IVFD Ringer Laktat (RL) 20–30 gtt/menit",
+nacl09:"IVFD NaCl 0,9% 1 fls, 30 gtt/menit",
+guyur_nacl:"Guyur NaCl — dosis/volume tidak tercantum",
+kidmin:"Kidmin 1 fls/jam",
+renxamin:"Renxamin 1 fls/jam",
+ceftri24:"Inj. Ceftriaxone 1 g/vial setiap 24 jam",
+mero12:"Inj. Meropenem setiap 12 jam — dosis tidak tercantum",
+ome_unknown:"Inj. Omeprazole setiap 12 jam — dosis tidak tercantum",
+ondan8:"Inj. Ondansetron 4 mg setiap 8 jam",
+ondankp:"Inj. Ondansetron 4 mg k/p",
+santagesik6_12:"Inj. Santagesik setiap 6–12 jam — dosis tidak tercantum",
+pct500:"Inj. Paracetamol 500 mg, 3×/hari",
+furo12:"Inj. Furosemide ampul setiap 12 jam — dosis tidak tercantum",
+metoclop12:"Inj. Metoclopramide setiap 12 jam — dosis tidak tercantum",
+methylpred8:"Inj. Methylprednisolone 1 vial setiap 8 jam",
+citicol50012:"Inj. Citicoline 500 mg setiap 12 jam",
+diazepam_seiz:"Inj. Diazepam ½ ampul jika kejang",
+metronidazole_drip8:"Drip Metronidazole setiap 8 jam — dosis tidak tercantum",
+kcl:"Drip KCl 1 flakon dalam RL, 20 gtt/menit",
+pctdrip8:"Drip PCT/Paracetamol 1 fls setiap 8 jam",
+vascon3:"Drip Vascon 3 cc/jam",
+vascon5:"Drip Vascon 5 cc/jam",
+vascon16:"Drip Vascon 16 cc/jam",
+dobutamine:"Drip Dobutamine 10 cc/jam",
+o2_nrm:"O₂ NRM 15 L/menit",
+ibuprofen:"Ibuprofen 400 mg, 3×/hari",
+betahistine3:"Betahistine 6 mg, 3×/hari",
+sucralfate_c1:"Sucralfate syrup 3×C1 / 3×1",
+kalsium_laktat:"Kalsium laktat 3×1",
+bicnat3:"Bicnat 500 mg, 3×/hari",
+nac3:"N-Acetylcysteine (NAC/N.ACE) 3×1",
+asamfolat5:"Asam folat 5 mg, 1×/hari",
+glimepiride2:"Glimepiride 2 mg, 1×/hari",
+metformin500:"Metformin 500 mg, 2×/hari",
+loperamide:"Loperamide 3×1 — dosis tidak tercantum",
+amlodipine5:"Amlodipine 5 mg, 1×/hari",
+miconazole:"Miconazole zalf — frekuensi tidak tercantum",
+cetirizine10:"Cetirizine 10 mg, 1×/hari",
+neurodex1:"Neurodex 100 mg, 1×/hari",
+lbio:"L-Bio sachet 2×1",
+domperidone1:"Domperidone 2×1",
+bisoprolol:"Bisoprolol 1×1 — dosis tidak tercantum",
+lactulose:"Lactulose syrup 3×1",
+allopurinol:"Allopurinol 100 mg, 1×/hari",
+urdahex:"Urdahex 500 mg, 2×/hari",
+apidra:"Apidra 6–6–6",
+ranitidine_inj:"Inj. Ranitidine 50 mg/2 mL ampul, setiap 12 jam",
+ketorolac_inj:"Inj. Ketorolac 30 mg ampul, setiap 12 jam/8 jam",
+mecobal_inj:"Inj. Mecobalamin 500 mg ampul, setiap 12 jam",
+citicol_inj:"Inj. Citicoline 250 mg/500 mg ampul, setiap 12 jam",
+dexameth_inj:"Inj. Dexamethasone 5 mg ampul, setiap 12 jam",
+mannitol_inj:"Inj. Mannitol 125 cc/250 cc ampul, setiap hari",
+norages_inj:"Inj. Norages setiap 12 jam — dosis tidak tercantum",
+cefotax_inj:"Inj. Cefotaxime 1 g/vial, setiap 12 jam",
+kalnex_inj:"Inj. Kalnex setiap 12 jam — dosis tidak tercantum",
+sohobion_h:"Sohobion ampul, setiap jam",
+novalgin12:"Novalgin setiap 12 jam — dosis tidak tercantum",
+tramadol_drip:"Drip Tramadol 50 mg ampul, setiap 8 jam",
+metoclopramide_hcl:"Inj. Metoclopramide HCl 10 mg/2 mL ampul, setiap 8 jam",
+furo_daily:"Inj. Furosemide 20 mg/2 mL ampul, setiap hari",
+gentamicin_inj:"Inj. Gentamicin 2 mL ampul",
+paracetamol_drip12:"Drip Paracetamol 1 g/100 mL, setiap 12 jam",
+aminophylline_inj:"Inj. Aminophylline 240 mg/10 mL ampul",
+calcium_gluconate_inj:"Inj. Calcium gluconate 10 mL ampul",
+tranexamic_inj:"Inj. Tranexamic acid 250 mg/5 mL ampul",
+phenobarbital_inj:"Inj. Phenobarbital 1 mL ampul",
+atropine_inj:"Inj. Atropine sulfate 0,25 mg ampul",
+neo_k_inj:"Inj. Neo K 2 mg ampul",
+viccilin_inj:"Inj. Viccilin 1,5 g/vial",
+salbutamol_inj:"Inj. Salbutamol 2,5 mg ampul",
+antrain_inj:"Inj. Antrain (Metamizole sodium) 1 g/2 mL ampul",
+methylpred125:"Inj. Methylprednisolone 125 mg/2 mL ampul",
+methylpred_vial:"Inj. Methylprednisolone 125 mg/vial",
+diphen_inj:"Inj. Diphenhydramine HCl 10 mg/1 mL ampul",
+cefixime100:"Cefixime 100 mg, 2×/hari",
+metronidazole500:"Metronidazole 500 mg, 3×/hari",
+paracetamol500:"Paracetamol 500 mg, 3×/hari",
+neurodex2:"Neurodex 100 mg, 2×/hari",
+bicnat2:"Bicnat 500 mg, 2×/hari",
+curcuma20:"Curcuma 20 mg, 2×/hari",
+dulcolax5:"Dulcolax 5 mg, 2×/hari",
+diaform2:"Diaform 2×1",
+gabapentin100:"Gabapentin 100 mg — frekuensi tidak tercantum",
+methylpred4:"Methylprednisolone 4 mg, 2×/hari",
+sohobion1:"Sohobion 1×1",
+asamfolat_half:"Asam folat 1/2×1",
+lansoprazole30:"Lansoprazole 30 mg, 2×/hari",
+domperidone10:"Domperidone 10 mg, 2×/hari",
+eperisone:"Eperisone HCl 2×1",
+amlodipine_5_10:"Amlodipine 5 mg/10 mg, 1×/hari",
+candesartan16:"Candesartan 16 mg, 1×/hari",
+propranolol:"Propranolol 2,5 mg/10 mg, 1×2",
+thyrozol2:"Thyrozol 5 mg/10 mg, 1×/hari",
+alprazolam025:"Alprazolam 0,25 mg, 0-0-1",
+pregabalin2575:"Pregabalin 25 mg/75 mg, 1×/hari",
+fitbon1:"Fitbon 1×1",
+betahistine6:"Betahistine 6 mg, 2×/hari",
+alpentin100:"Alpentin 100 mg, 1/2×/hari",
+risperidone2:"Risperidone 2 mg, 2×/hari",
+bangetol2:"Bangetol 200 mg, 2×½ tablet (kemungkinan carbamazepine, belum dipastikan)",
+clopidogrel75:"Clopidogrel bisulfate 75 mg — frekuensi tidak tercantum",
+sucralfate3c1:"Sucralfate syrup 3×C1",
+lactose3c1:"Lactose syrup 3×C1",
+ventolin_resp:"Ventolin resp No. II, S pro nebul"
+};
+let storedDrugs={};
+try{storedDrugs=JSON.parse(localStorage.getItem("cppt_drugs")||"{}")||{};}catch(e){storedDrugs={};}
+let drugs={...defaults,...storedDrugs};
+try{localStorage.setItem("cppt_drugs",JSON.stringify(drugs));}catch(e){console.warn("Database obat tidak dapat disimpan ke localStorage:",e);}
+function makeId(prefix="id") {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return `${prefix}_${crypto.randomUUID()}`;
+  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2)}_${Math.random().toString(36).slice(2)}`;
+}
+function isoNow(){return new Date().toISOString();}
+
+function normalizePhoto(photo, type="lab") {
+  const p=photo||{};
+  const photoId=p.photoId || (p.fileId ? `photo_file_${p.fileId}` : makeId("photo"));
+  return {
+    photoId,
+    fileId:p.fileId||null,
+    name:p.name||`Foto_${photoId}.jpg`,
+    type:p.type || type,
+    createdAt:p.createdAt||isoNow(),
+    updatedAt:p.updatedAt||p.createdAt||isoNow(),
+    deleted:!!p.deleted,
+    deletedAt:p.deletedAt||null,
+    data:p.data||null
+  };
+}
+function normalizePhotoStore(store){
+  const d=store&&typeof store==="object"?store:{};
+  return {
+    lab:(Array.isArray(d.lab)?d.lab:[]).map(x=>normalizePhoto(x,"lab")),
+    rad:(Array.isArray(d.rad)?d.rad:[]).map(x=>normalizePhoto(x,"rad"))
+  };
+}
+let patients=JSON.parse(localStorage.getItem("cppt_patients")||"[]");
+patients=patients.map(p=>({...p,patientType:p.patientType||"utama",o:p.o||"",kgd:p.kgd||"",notes:p.notes||"",rencana:p.rencana||"",updatedAt:p.updatedAt||isoNow()}));
+let editingOriginal=null;
+function normPatientValue(v){return String(v??"").trim().toLowerCase();}
+function patientBedKey(p){return normPatientValue(p?.bed);}
+function patientIdentityKey(p){
+  return [p?.bed,p?.patient,p?.dpjp].map(normPatientValue).join("|");
+}
+let apiUrl=localStorage.getItem("cppt_api_url")||"";
+$("apiUrl").value=apiUrl;
+function $(id){return document.getElementById(id)}
+function patientPhotoManifest(id){
+  const ph=getStoredPhotos(id);
+  const compact=arr=>(arr||[]).map(x=>({
+    photoId:x.photoId,fileId:x.fileId||null,name:x.name,type:x.type,createdAt:x.createdAt,
+    updatedAt:x.updatedAt||x.createdAt,deleted:!!x.deleted,deletedAt:x.deletedAt||null
+  }));
+  return {labPhotos:compact(ph.lab),radPhotos:compact(ph.rad)};
+}
+function patientMetadata(p, includePhotoManifest=false){
+  const {labPhotos,radPhotos,...meta}=p||{};
+  if(includePhotoManifest){
+    const manifest=patientPhotoManifest(p.id);
+    meta.labPhotos=manifest.labPhotos;
+    meta.radPhotos=manifest.radPhotos;
+  }
+  return meta;
+}
+function capturePhotoStores(ids){
+  const snap={};
+  for(const id of ids||[]){
+    const key=String(id);
+    const raw=localStorage.getItem("cppt_photos_"+key);
+    if(raw!==null){
+      try{snap[key]=JSON.parse(raw);}catch(e){snap[key]={lab:[],rad:[]};}
+    }
+  }
+  return snap;
+}
+function restorePhotoStores(snap){
+  for(const [id,data] of Object.entries(snap||{})){
+    try{localStorage.setItem("cppt_photos_"+id,JSON.stringify(normalizePhotoStore(data)));}
+    catch(e){console.error("Gagal memulihkan photo store",id,e);}
+  }
+}
+function photoStoreSignature(id){
+  try{
+    const d=getStoredPhotos(id);
+    return JSON.stringify((key)=>(d[key]||[]).map(x=>({photoId:x.photoId,fileId:x.fileId,updatedAt:x.updatedAt,deleted:!!x.deleted})).sort((a,b)=>String(a.photoId).localeCompare(String(b.photoId))))("lab")+"|"+JSON.stringify((d.rad||[]).map(x=>({photoId:x.photoId,fileId:x.fileId,updatedAt:x.updatedAt,deleted:!!x.deleted})).sort((a,b)=>String(a.photoId).localeCompare(String(b.photoId))));
+  }catch(e){return "ERROR";}
+}
+function save(){
+  try{
+    // PATIENT SAVE MUST NEVER DELETE/MODIFY PHOTO BYTES. Only a lightweight manifest is written.
+    // Before committing, remember all patient photo stores so an exception/quota event cannot
+    // leave the patient record saved while its lab/radiology photo link is lost.
+    const ids=patients.map(p=>p.id).filter(Boolean);
+    const photoSnap=capturePhotoStores(ids);
+    const compactPatients=patients.map(p=>patientMetadata(p,true));
+    localStorage.setItem("cppt_patients",JSON.stringify(compactPatients));
+    localStorage.setItem("cppt_drugs",JSON.stringify(drugs));
+    // Verify that every pre-existing photo store still exists after the patient commit.
+    const missing=[];
+    for(const id of Object.keys(photoSnap)){
+      if(localStorage.getItem("cppt_photos_"+id)===null) missing.push(id);
+    }
+    if(missing.length){
+      restorePhotoStores(photoSnap);
+      throw new Error("Photo store hilang setelah penyimpanan pasien: "+missing.join(","));
+    }
+    return true;
+  }catch(e){
+    console.error("Gagal menyimpan metadata pasien:",e);
+    try{
+      // Do not continue with a partially committed patient edit if storage failed.
+      // Existing photo stores remain independent and are restored by the caller snapshot.
+    }catch(_){}
+    alert("Penyimpanan pasien gagal. Data foto Lab/Radiologi tidak dihapus dan perubahan pasien dibatalkan.");
+    return false;
+  }
+}
+function showTab(t){["patients","form","drugs"].forEach(x=>$(x).classList.toggle("hidden",x!==t));if(t==="patients")renderPatients();if(t==="drugs")renderDrugs()}
+function newPatient(){resetForm();showTab("form");setTodayDisplay();renderPhotos("draft")}
+function resetForm(){editingOriginal=null;["editId","bed","patient","dpjp","s","o","bp","hr","rr","spo2","temp","kgd","a","notes","rencana","p"].forEach(x=>$(x).value="");$("patientType").value="utama";$("cpptDate").value=localDateInputValue(new Date());$("cpptDay").value=dayNames[new Date().getDay()];delete $("cpptDay").dataset.userEdited;$("formTitle").textContent="Pasien Baru";$("preview").textContent="Belum ada preview."; $("labPhoto").value=""; $("radPhoto").value=""; setTodayDisplay(); renderPhotos("draft")}
+function expand(line){let t=line.trim();if(!t)return "";let k=t.toLowerCase();return drugs[k]||t}
+
+function getStoredPhotos(id){
+  let raw={lab:[],rad:[]};
+  try{raw=JSON.parse(localStorage.getItem("cppt_photos_"+id)||'{"lab":[],"rad":[]}')||raw;}catch(e){}
+  const normalized=normalizePhotoStore(raw);
+  try{localStorage.setItem("cppt_photos_"+id,JSON.stringify(normalized));}catch(e){}
+  return normalized;
+}
+function setStoredPhotos(id,data){
+  try{
+    localStorage.setItem("cppt_photos_"+id,JSON.stringify(normalizePhotoStore(data)));
+    return true;
+  }catch(e){
+    alert("Penyimpanan foto penuh. Kurangi jumlah/ukuran foto atau hapus foto lama.");
+    return false;
+  }
+}
+function fileToDataURL(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>resolve({name:file.name,type:file.type,data:r.result});
+    r.onerror=reject;r.readAsDataURL(file);
+  });
+}
+async function addPhotos(type, files){
+  const id=$("editId").value || "draft";
+  const key=type==="lab"?"lab":"rad";
+  const data=getStoredPhotos(id);
+  const arr=Array.from(files||[]);
+  for(const file of arr){
+    if(!file.type.startsWith("image/")) continue;
+    // Resize to reduce iPhone/localStorage size.
+    const obj=await fileToDataURL(file);
+    const img=new Image();
+    img.src=obj.data;
+    await new Promise(res=>{img.onload=res;img.onerror=res});
+    const max=1400;
+    let w=img.naturalWidth||1200,h=img.naturalHeight||900;
+    if(Math.max(w,h)>max){
+      const scale=max/Math.max(w,h);w=Math.round(w*scale);h=Math.round(h*scale);
+    }
+    const c=document.createElement("canvas");c.width=w;c.height=h;
+    c.getContext("2d").drawImage(img,0,0,w,h);
+    const compressed=c.toDataURL("image/jpeg",0.78);
+    data[key].push({
+      photoId:makeId("photo"),
+      fileId:null,
+      name:file.name||("Foto "+(data[key].length+1)),
+      type:key,
+      data:compressed,
+      createdAt:isoNow(),
+      updatedAt:isoNow(),
+      deleted:false,
+      deletedAt:null
+    });
+  }
+  setStoredPhotos(id,data);
+  renderPhotos(id);
+}
+function visiblePhotos(data,key){
+  return (data[key]||[]).filter(p=>!p.deleted);
+}
+function renderPhotos(id){
+  const data=getStoredPhotos(id);
+  const draw=(key,target)=>{
+    const el=$(target), visible=visiblePhotos(data,key);
+    el.innerHTML=visible.length?visible.map(p=>`<div class="photo-item"><img class="thumb" src="${p.data||""}" alt="${esc(p.name)}" onclick="openZoomPhoto(${JSON.stringify(p.data||"")},${JSON.stringify(p.name||"Foto")})" style="cursor:zoom-in"><div class="photo-name">${esc(p.name)}</div><div class="photo-actions"><button class="secondary" onclick="openPhotoById('${key}','${String(p.photoId).replace(/'/g,"\\'")}')">Lihat</button><button class="danger" onclick="deletePhotoById('${key}','${String(p.photoId).replace(/'/g,"\\'")}')">Hapus</button></div></div>`).join(""):"";
+  };
+  draw("lab","labPhotos");draw("rad","radPhotos");
+}
+function openPhotoById(key,photoId){
+  const id=$("editId").value||"draft", data=getStoredPhotos(id),p=(data[key]||[]).find(x=>String(x.photoId)===String(photoId) && !x.deleted);
+  if(!p)return;
+  const w=window.open(); if(w){w.document.write(`<title>${esc(p.name)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><img src="${p.data||""}" style="max-width:100%;height:auto">`);}
+}
+function deletePhotoById(key,photoId){
+  const id=$("editId").value||"draft", data=getStoredPhotos(id);
+  const p=(data[key]||[]).find(x=>String(x.photoId)===String(photoId));
+  if(!p)return;
+  if(!confirm(`Hapus foto "${p.name}"?`))return;
+  const now=isoNow();
+  p.deleted=true;p.deletedAt=now;p.updatedAt=now;
+  setStoredPhotos(id,data);
+  if(id!=="draft"){
+    const patient=patients.find(x=>String(x.id)===String(id));
+    if(patient){patient.updatedAt=now;save();scheduleAutoSync();}
+  }
+  renderPhotos(id);
+}
+
+
+
+const dayNames=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const monthNames=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function pad2(n){return String(n).padStart(2,"0")}
+function localDateInputValue(d=new Date()){
+  return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+}
+function dateFromInput(){
+  const v=$("cpptDate")?.value;
+  if(!v) return new Date();
+  const [y,m,d]=v.split("-").map(Number);
+  return new Date(y,m-1,d);
+}
+function formatDateLabel(d){
+  return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()}`;
+}
+function nowDateTimeLabel(){
+  const d=dateFromInput();
+  const chosenDay=$("cpptDay")?.value || dayNames[d.getDay()];
+  const now=new Date();
+  return `${chosenDay}, ${formatDateLabel(d)} • ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+}
+function setTodayDisplay(){
+  const d=new Date();
+  const dateEl=$("cpptDate"), dayEl=$("cpptDay");
+  if(dateEl && !dateEl.value) dateEl.value=localDateInputValue(d);
+  if(dayEl && !dayEl.dataset.userEdited) dayEl.value=dayNames[dateFromInput().getDay()];
+  const el=$("todayDisplay");
+  if(el) el.textContent="📅 "+nowDateTimeLabel();
+}
+function syncDayFromDate(){
+  const d=dateFromInput(), dayEl=$("cpptDay");
+  if(dayEl) dayEl.value=dayNames[d.getDay()];
+  if(dayEl) delete dayEl.dataset.userEdited;
+  const el=$("todayDisplay");
+  if(el) el.textContent="📅 "+nowDateTimeLabel();
+}
+function markDayEdited(){
+  const dayEl=$("cpptDay");
+  if(dayEl) dayEl.dataset.userEdited="1";
+  const el=$("todayDisplay");
+  if(el) el.textContent="📅 "+nowDateTimeLabel();
+}
+function dataFromForm(){
+  const id=$("editId").value||Date.now().toString();
+  const existing=patients.find(p=>String(p.id)===String(id));
+  return {id,date:nowDateTimeLabel(),cpptDay:$("cpptDay").value,cpptDate:$("cpptDate").value,bed:$("bed").value.trim(),patient:$("patient").value.trim(),patientType:$("patientType").value||"utama",dpjp:$("dpjp").value.trim(),s:$("s").value.trim(),o:$("o").value.trim(),bp:$("bp").value.trim(),hr:$("hr").value.trim(),rr:$("rr").value.trim(),spo2:$("spo2").value.trim(),temp:$("temp").value.trim(),kgd:$("kgd").value.trim(),a:$("a").value.trim(),notes:$("notes").value.trim(),rencana:$("rencana").value.trim(),p:$("p").value.split("\n").map(expand).filter(Boolean).join("\n"),done:existing?!!existing.done:false,createdAt:existing?.createdAt||isoNow(),updatedAt:isoNow()};
+}
+function formatCPPT(x){return`${x.bed||""}\n${patientTypeLabel(x.patientType)}\n\n1. ${x.patient||""} ⬜\nDPJP: ${x.dpjp||"-"}\n${x.date?"📅 "+x.date:"📅 "+nowDateTimeLabel()}\n\nS/\n${x.s||"..."}\n\nO/\n${x.o||"..."}${x.kgd?"\nKGD: "+x.kgd+" mg/dL":""}\nTD: ${x.bp||"..."}${x.bp?" mmHg":""}\nHR: ${x.hr||"..."} x/i\nRR: ${x.rr||"..."} x/i\nSpO₂: ${x.spo2||"..."}${x.spo2?"%":""}${x.temp?`\nT: ${x.temp}°C`:""}\n\nA/\n${x.a||"..."}\n\nPlan/\n${x.rencana||"..."}\n\nObat/\n${x.p||"..."}\n\nNotes/\n${x.notes||"..."}` }
+function savePatient(){
+  const editId=String($("editId").value||"").trim();
+  const original=editId ? (editingOriginal || patients.find(p=>String(p.id)===editId) || null) : null;
+  const originalBed=patientBedKey(original);
+  const originalIdentity=original ? patientIdentityKey(original) : "";
+  const x=dataFromForm();
+  const newBed=patientBedKey(x);
+
+  // HARD PHOTO TRANSACTION: capture the exact stores that exist before editing the patient.
+  // A patient save may change only patient fields; it must not mutate or recreate photo stores.
+  const relevantIds=new Set([...(editId?[editId]:[]),String(x.id)]);
+  const photoSnapshot=capturePhotoStores([...relevantIds]);
+  const existingPhotos=editId ? getStoredPhotos(editId) : {lab:[],rad:[]};
+  const draft=getStoredPhotos("draft");
+  if(editId){
+    const ok=setStoredPhotos(x.id,{lab:existingPhotos.lab||[],rad:existingPhotos.rad||[]});
+    if(!ok){restorePhotoStores(photoSnapshot);alert("Foto Lab/Radiologi tidak dapat dipertahankan karena penyimpanan penuh. Pasien tidak diubah.");return;}
+  } else if(draft.lab.length||draft.rad.length){
+    const ok=setStoredPhotos(x.id,draft);
+    if(!ok){restorePhotoStores(photoSnapshot);alert("Foto pasien baru tidak dapat disimpan karena penyimpanan penuh.");return;}
+  }
+
+  if(editId){
+    // EDIT = REPLACE, never append.
+    // Bed is treated as the unique patient slot. Remove:
+    // 1) the exact record being edited;
+    // 2) any legacy duplicate with the original bed/identity;
+    // 3) any other record occupying the new bed.
+    const removedIds=[];
+    patients=patients.filter(p=>{
+      const pid=String(p.id);
+      const pBed=patientBedKey(p);
+      const pIdentity=patientIdentityKey(p);
+      const remove =
+        pid===editId ||
+        (originalBed && pBed===originalBed) ||
+        (originalIdentity && pIdentity===originalIdentity) ||
+        (newBed && pBed===newBed);
+
+      if(remove && pid!==String(x.id)) removedIds.push(pid);
+      return !remove;
+    });
+
+    patients.push(x);
+  }else{
+    // New patient: avoid duplicate ID and avoid two records occupying one bed.
+    patients=patients.filter(p=>String(p.id)!==String(x.id));
+    if(newBed) patients=patients.filter(p=>patientBedKey(p)!==newBed);
+    patients.push(x);
+  }
+
+  if(!save()){
+    // Transaction rollback: restore patient photo stores and do not leave a half-saved edit.
+    restorePhotoStores(photoSnapshot);
+    return;
+  }
+  // Re-persist only the lightweight manifest; the underlying photo bytes stay untouched.
+  if(!save()){
+    restorePhotoStores(photoSnapshot);
+    return;
+  }
+  // Verify the edited patient's photo inventory is identical to the pre-save inventory.
+  if(editId){
+    const before=photoSnapshot[String(editId)] ? JSON.stringify(normalizePhotoStore(photoSnapshot[String(editId)])) : null;
+    const afterRaw=localStorage.getItem("cppt_photos_"+String(x.id));
+    if(before!==null && afterRaw!==null){
+      const after=JSON.stringify(normalizePhotoStore(JSON.parse(afterRaw)));
+      // Compare photo identities/status, not data URI formatting.
+      const ids=(v)=>{const d=normalizePhotoStore(v);return JSON.stringify({lab:d.lab.map(q=>[q.photoId,q.fileId,q.updatedAt,!!q.deleted]).sort(),rad:d.rad.map(q=>[q.photoId,q.fileId,q.updatedAt,!!q.deleted]).sort()});};
+      if(ids(photoSnapshot[String(editId)])!==ids(JSON.parse(afterRaw))){
+        restorePhotoStores(photoSnapshot);
+        alert("Perubahan pasien dibatalkan karena inventory foto berubah saat penyimpanan. Foto Lab/Radiologi aman.");
+        return;
+      }
+    }
+  }
+
+  $("editId").value=x.id;
+  $("formTitle").textContent="Edit Pasien";
+  editingOriginal=null;
+  renderPhotos(x.id);
+  previewCurrent();
+  renderPatients();
+  alert(editId
+    ?"Data pasien diperbarui. Data/status lama sudah diganti dan tidak ditampilkan lagi."
+    :"Pasien tersimpan di HP. Sinkronisasi Google Drive berjalan otomatis jika URL Drive sudah diatur.");
+  scheduleAutoSync();
+}
+
+function editPatient(id){
+  const x=patients.find(p=>String(p.id)===String(id));
+  if(!x)return;
+  editingOriginal={id:x.id,bed:x.bed,patient:x.patient,dpjp:x.dpjp};
+  setTodayDisplay();
+  ["editId","bed","patient","dpjp","s","o","bp","hr","rr","spo2","temp","kgd","a","notes","rencana","p"].forEach(k=>$(k).value=x[k]||"");
+  $("patientType").value=x.patientType||"utama";
+  $("cpptDate").value=x.cpptDate||localDateInputValue(new Date());
+  $("cpptDay").value=x.cpptDay||dayNames[dateFromInput().getDay()];
+  $("cpptDay").dataset.userEdited=x.cpptDay?"1":"";
+  $("formTitle").textContent="Edit Pasien";
+  showTab("form");
+  renderPhotos(id);
+  previewCurrent();
+}
+function deletePatient(id){if(confirm("Hapus pasien ini?")){patients=patients.filter(p=>p.id!==id);localStorage.removeItem("cppt_photos_"+id);save();renderPatients();scheduleAutoSync()}}
+function toggleDone(id){let x=patients.find(p=>p.id===id);if(!x)return;x.done=!x.done;save();renderPatients();scheduleAutoSync()}
+
+const expandedPatients=new Set();
+const selectedPatients=new Set();
+function toggleSelected(id, checked){ if(checked) selectedPatients.add(id); else selectedPatients.delete(id); updateBulkUI(); }
+function updateBulkUI(){ const n=selectedPatients.size; const el=$("selectedCount"); const btn=$("deleteSelectedBtn"); if(el) el.textContent=n+" dipilih"; if(btn) btn.disabled=n===0; }
+function toggleSelectAll(){ const visibleIds=patients.filter(x=>(x.patient+" "+x.bed+" "+(x.dpjp||"")+" "+(x.a||"")).toLowerCase().includes(($("search").value||"").toLowerCase())).map(x=>x.id); const all=visibleIds.length>0 && visibleIds.every(id=>selectedPatients.has(id)); visibleIds.forEach(id=>all?selectedPatients.delete(id):selectedPatients.add(id)); renderPatients(); updateBulkUI(); }
+function deleteSelectedPatients(){ const ids=[...selectedPatients]; if(!ids.length)return; if(!confirm("Hapus "+ids.length+" pasien sekaligus? Data pasien yang dipilih akan dihapus dari aplikasi."))return; ids.forEach(id=>{localStorage.removeItem("cppt_photos_"+id); expandedPatients.delete(id);}); patients=patients.filter(p=>!selectedPatients.has(p.id)); selectedPatients.clear(); save(); renderPatients(); updateBulkUI(); scheduleAutoSync(); }
+function esc(s){
+  return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function togglePatient(id){
+  if(expandedPatients.has(id)){
+    expandedPatients.delete(id);
+  }else{
+    expandedPatients.add(id);
+  }
+  renderPatients();
+  updateBulkUI();
+}
+
+function patientDetailHTML(x){
+  const stored=getStoredPhotos(x.id);
+  const labs=visiblePhotos(stored,"lab"), rads=visiblePhotos(stored,"rad");
+  const labHTML=labs.length?labs.map(p=>`<div class="mini-photo"><img src="${p.data||""}" alt="${esc(p.name)}" onclick="openZoomPhoto(${JSON.stringify(p.data||"")},${JSON.stringify(p.name||"Foto")})" style="cursor:zoom-in"><div class="muted">${esc(p.name)}</div></div>`).join(""):"<span class='muted'>Tidak ada foto lab</span>";
+  const radHTML=rads.length?rads.map(p=>`<div class="mini-photo"><img src="${p.data||""}" alt="${esc(p.name)}" onclick="openZoomPhoto(${JSON.stringify(p.data||"")},${JSON.stringify(p.name||"Foto")})" style="cursor:zoom-in"><div class="muted">${esc(p.name)}</div></div>`).join(""):"<span class='muted'>Tidak ada foto radiologi</span>";
+  return `<div class="patient-detail">
+    <div class="today-badge">📅 ${esc(x.date||"-")}</div>
+    <div class="detail-full"><div class="detail-label">Status Pasien</div><div class="detail-value">${esc(patientTypeLabel(x.patientType))}</div></div>
+    <div class="detail-full"><div class="detail-label">S/ Subjective</div><div class="detail-value">${esc(x.s||"-")}</div></div>
+    <div class="detail-full"><div class="detail-label">O/ Objective</div><div class="detail-value">${esc(x.o||"-")}</div></div>
+    <div class="detail-full"><div class="detail-label">KGD</div><div class="detail-value">${esc(x.kgd||"-")}${x.kgd?" mg/dL":""}</div></div>
+    <div class="detail-full"><div class="detail-label">A/ Assessment</div><div class="detail-value">${esc(x.a||"-")}</div></div>
+    <div class="detail-full"><div class="detail-label">Foto Lab (${labs.length})</div><div class="mini-photos">${labHTML}</div></div>
+    <div class="detail-full"><div class="detail-label">Foto Radiologi (${rads.length})</div><div class="mini-photos">${radHTML}</div></div>
+    <div class="detail-full"><div class="detail-label">Notes</div><div class="detail-value">${esc(x.notes||"-")}</div></div>
+    <div class="detail-full"><div class="detail-label">Plan</div><div class="detail-value">${esc(x.rencana||"-")}</div></div>
+    <div class="detail-full"><div class="detail-label">Obat</div><div class="detail-value">${esc(x.p||"-")}</div></div>
+    <div class="inline-actions">
+      <button class="green" onclick="event.stopPropagation();toggleDone('${x.id}')">${x.done?"Batalkan Checklist":"Checklist"}</button>
+      <button class="secondary" onclick="event.stopPropagation();editPatient('${x.id}')">Edit</button>
+      <button class="danger" onclick="event.stopPropagation();deletePatient('${x.id}')">Hapus</button>
+      <button class="primary" onclick="event.stopPropagation();copyText(formatCPPT(patients.find(p=>p.id==='${x.id}')))">Copy</button>
+      <button class="secondary" onclick="event.stopPropagation();togglePatient('${x.id}')">Tutup</button>
+    </div>
+  </div>`;
+}
+
+function parsePatientInfo(x){
+  const raw=String(x.patient||"").trim();
+  const parts=raw.split("/");
+  const name=(parts[0]||raw).trim();
+  let age="-", hplus="-";
+  for(const part of parts.slice(1)){
+    const s=part.trim();
+    const ageMatch=s.match(/(\d+)\s*(?:thn|tahun|th)?/i);
+    if(age==="-" && ageMatch) age=ageMatch[1]+" tahun";
+    const hMatch=s.match(/H\+?\s*(\d+)/i);
+    if(hMatch) hplus="H+"+hMatch[1];
+  }
+  return {name,age,hplus};
+}
+function ttvSummary(x){
+  const arr=[];
+  if(x.bp) arr.push("TD "+x.bp+" mmHg");
+  if(x.hr) arr.push("HR "+x.hr);
+  if(x.rr) arr.push("RR "+x.rr);
+  if(x.spo2) arr.push("SpO₂ "+x.spo2+"%");
+  if(x.temp) arr.push("T "+x.temp+"°C");
+  if(x.kgd) arr.push("KGD "+x.kgd+" mg/dL");
+  return arr.length?arr.join(" · "):"-";
+}
+
+function patientTypeLabel(type){
+  const t=String(type||"utama").toLowerCase();
+  if(t==="raber") return "RABER";
+  if(t==="konsul") return "KONSUL";
+  return "UTAMA";
+}
+function bedSortKey(v){
+  return String(v||"").trim().toUpperCase();
+}
+function renderPatients(){
+  let q=($("search").value||"").toLowerCase();
+  let arr=patients.filter(x=>(x.patient+" "+x.bed+" "+(x.dpjp||"")+" "+(x.a||"")).toLowerCase().includes(q));
+  const sortMode=$("sortPatients")?.value||"bed-asc";
+  if(sortMode==="bed-asc") arr.sort((a,b)=>bedSortKey(a.bed).localeCompare(bedSortKey(b.bed),undefined,{numeric:true,sensitivity:"base"}));
+  if(sortMode==="bed-desc") arr.sort((a,b)=>bedSortKey(b.bed).localeCompare(bedSortKey(a.bed),undefined,{numeric:true,sensitivity:"base"}));
+  $("count").textContent=`${patients.length} pasien`;
+  $("patientList").innerHTML=arr.length?arr.map(x=>{
+    const open=expandedPatients.has(x.id), info=parsePatientInfo(x);
+    return `<div class="patient ${x.done?"done":""} ${open?"open":""}">
+      <div class="patient-head" role="button" tabindex="0" onclick="togglePatient('${x.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePatient('${x.id}')}">
+        <input class="select-box" type="checkbox" ${selectedPatients.has(x.id)?"checked":""} onclick="event.stopPropagation();toggleSelected('${x.id}',this.checked)">
+        <div style="flex:1">
+          <div class="phead">
+            <div><span class="bed">${esc(x.bed||"-")}</span> · <b>${esc(info.name)}</b></div>
+            <span class="status">${esc(patientTypeLabel(x.patientType))} · ${x.done?"✓ selesai":"belum"}</span>
+          </div>
+          <div class="patient-screen-info">
+            <div class="screen-item screen-age"><div class="screen-label">Umur</div><div class="screen-value">${esc(info.age)}</div></div>
+            <div class="screen-item screen-hplus"><div class="screen-label">Hari Rawatan</div><div class="screen-value">${esc(info.hplus)}</div></div>
+            <div class="screen-item screen-dpjp"><div class="screen-label">DPJP</div><div class="screen-value">${esc(x.dpjp||"-")}</div></div>
+            <div class="screen-item screen-ttv"><div class="screen-label">TTV</div><div class="screen-value">${esc(ttvSummary(x))}</div></div>
+            <div class="screen-item screen-assess"><div class="screen-label">Assessment</div><div class="screen-value">${esc(x.a||"-")}</div></div>
+            <div class="screen-item screen-plan"><div class="screen-label">Plan</div><div class="screen-value">${esc(x.rencana||"-")}</div></div>
+          </div>
+        </div>
+        <div class="patient-arrow">⌄</div>
+      </div>
+      ${patientDetailHTML(x)}
+    </div>`;
+  }).join(""):"<div class='muted' style='margin-top:12px'>Belum ada pasien.</div>";
+}
+function previewCurrent(){$("preview").textContent=formatCPPT(dataFromForm())}
+function copyText(t){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(()=>alert("CPPT berhasil disalin.")).catch(()=>fallbackCopy(t));
+  }else{
+    fallbackCopy(t);
+  }
+}
+function fallbackCopy(t){
+  const ta=document.createElement("textarea");
+  ta.value=t;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.left="-9999px";ta.style.top="0";
+  document.body.appendChild(ta);ta.focus();ta.select();
+  let ok=false;
+  try{ok=document.execCommand("copy")}catch(e){}
+  document.body.removeChild(ta);
+  alert(ok?"CPPT berhasil disalin.":"Tidak dapat menyalin otomatis. Tekan lama teks CPPT lalu pilih Copy.");
+}
+function copyCurrent(){copyText($("preview").textContent)}
+function copyAll(){if(!patients.length){alert("Belum ada pasien.");return}copyText(patients.map(formatCPPT).join("\n\n====================\n\n"))}
+function addDrug(){let k=$("drugKey").value.trim().toLowerCase(),v=$("drugVal").value.trim();if(!k||!v){alert("Isi shortcut dan nama obat.");return}drugs[k]=v;save();$("drugKey").value="";$("drugVal").value="";renderDrugs();scheduleAutoSync();alert("Obat tersimpan.")}
+function removeDrug(k){if(confirm("Hapus shortcut "+k+"?")){delete drugs[k];save();renderDrugs();scheduleAutoSync()}}
+function renderDrugs(){let q=($("drugSearch")?.value||"").toLowerCase();let keys=Object.keys(drugs).sort().filter(k=>(k+" "+drugs[k]).toLowerCase().includes(q));$("drugList").innerHTML=keys.map(k=>`<div class="drugrow"><span><b>${k}</b> → ${drugs[k]}</span><button class="danger" onclick="removeDrug('${k.replace(/'/g,"\\'")}')">Hapus</button></div>`).join("")}
+function saveApi(){apiUrl=$("apiUrl").value.trim();localStorage.setItem("cppt_api_url",apiUrl);$("driveStatus").textContent=apiUrl?"URL tersimpan. Siap sinkronisasi.":"Belum dikonfigurasi."}
+async function callDrive(action,payload){
+ if(!apiUrl){alert("Masukkan URL Google Apps Script Web App terlebih dahulu.");return null}
+ $("driveStatus").textContent="Menghubungkan ke Google Drive…";
+ try{
+   const res=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,...payload})});
+   const data=await res.json();
+   if(data.authUrl){window.open(data.authUrl,"_blank");$("driveStatus").textContent="Silakan selesaikan izin Google, lalu ulangi sinkronisasi.";return data}
+   if(!data.ok)throw new Error(data.error||"Gagal");
+   $("driveStatus").textContent="Google Drive tersambung. Terakhir: "+new Date().toLocaleString("id-ID");
+   return data;
+ }catch(e){$("driveStatus").textContent="Gagal: "+e.message;alert("Sinkronisasi gagal. Pastikan URL Apps Script benar dan aksesnya sudah diizinkan.");return null}
+}
+let autoSyncTimer=null, autoSyncRunning=false, autoSyncAgain=false;
+function scheduleAutoSync(){
+  if(!apiUrl)return;
+  clearTimeout(autoSyncTimer);
+  autoSyncTimer=setTimeout(()=>syncToDrive({silent:true}),1200);
+}
+function patientPhotoMetadata(p){
+  const ph=getStoredPhotos(p.id);
+  const compact=arr=>(arr||[]).map(x=>({
+    photoId:x.photoId,fileId:x.fileId||null,name:x.name,createdAt:x.createdAt,updatedAt:x.updatedAt||x.createdAt,deleted:!!x.deleted,deletedAt:x.deletedAt||null,type:x.type
+  }));
+  return {labPhotos:compact(ph.lab),radPhotos:compact(ph.rad)};
+}
+async function syncToDrive(opts={}){
+  const silent=!!opts.silent;
+  if(!apiUrl){
+    if(!silent) alert("Masukkan URL Google Apps Script Web App terlebih dahulu.");
+    return null;
+  }
+  if(autoSyncRunning){autoSyncAgain=true;return null;}
+  autoSyncRunning=true;
+  try{
+    save();
+    let uploaded=0;
+    // Upload each photo exactly once. photoId is the application-level identity;
+    // fileId is retained after the first successful upload.
+    for(const p of patients){
+      const stored=getStoredPhotos(p.id);
+      for(const type of ["lab","rad"]){
+        for(const photo of (stored[type]||[])){
+          if(photo.deleted) continue;
+          if(photo.data && photo.data.startsWith("data:image/") && !photo.fileId){
+            const u=await callDrive("uploadPhoto",{
+              patientId:p.id,bed:p.bed||"",patient:p.patient||"",type,
+              photoId:photo.photoId,name:photo.name||`Foto_${photo.photoId}.jpg`,data:photo.data
+            });
+            if(u&&u.ok){
+              photo.fileId=u.fileId||photo.fileId||null;
+              photo.updatedAt=isoNow();
+              uploaded++;
+              setStoredPhotos(p.id,stored);
+            }
+          }
+        }
+      }
+    }
+    // Persist full photo tombstones/metadata after upload.
+    const drivePatients=patients.map(p=>({...patientMetadata(p),...patientPhotoMetadata(p)}));
+    const r=await callDrive("save",{data:{patients:drivePatients,drugs}});
+    if(!r || !r.ok) return null;
+    if(!silent) alert(`Data tersimpan di Google Drive.${uploaded?" "+uploaded+" foto baru ikut disimpan.":""}`);
+    return true;
+  }catch(e){
+    console.error(e);
+    if(!silent) alert("Sinkronisasi Google Drive gagal. Data lokal tetap dipertahankan.");
+    return null;
+  }finally{
+    autoSyncRunning=false;
+    if(autoSyncAgain){autoSyncAgain=false;scheduleAutoSync();}
+  }
+}
+
+function photoMergeMap(localArr,incomingArr,type){
+  const map=new Map();
+  for(const raw of (localArr||[])){
+    const p=normalizePhoto(raw,type); if(p.photoId) map.set(String(p.photoId),p);
+  }
+  for(const raw of (incomingArr||[])){
+    const p=normalizePhoto(raw,type); if(!p.photoId) continue;
+    const key=String(p.photoId), old=map.get(key);
+    if(!old){map.set(key,p);continue;}
+    const oldTs=Date.parse(old.updatedAt||old.createdAt||0), newTs=Date.parse(p.updatedAt||p.createdAt||0);
+    if(newTs>=oldTs) map.set(key,{...old,...p,data:p.data||old.data});
+  }
+  return [...map.values()];
+}
+
+function mergePatientsTwoWay(localPatients,incomingPatients){
+  const localById=new Map((localPatients||[]).map(p=>[String(p.id),p]));
+  const incomingById=new Map((incomingPatients||[]).map(p=>[String(p.id),p]));
+  const ids=new Set([...localById.keys(),...incomingById.keys()]);
+  const result=[];
+  for(const id of ids){
+    const l=localById.get(id), r=incomingById.get(id);
+    if(!l){result.push(r);continue;}
+    if(!r){result.push(l);continue;}
+    const lts=Date.parse(l.updatedAt||0), rts=Date.parse(r.updatedAt||0);
+    result.push(rts>=lts?{...l,...r}:{...r,...l});
+  }
+  return result;
+}
+
+async function loadFromDrive(){
+  const r=await callDrive("load",{includePhotos:true});
+  if(r&&r.data){
+    const incoming=Array.isArray(r.data.patients)?r.data.patients:[];
+    // Never replace non-empty local data with an empty Drive payload.
+    if(!incoming.length && patients.length){
+      alert("Google Drive mengembalikan database pasien kosong. Data lokal tidak ditimpa.");
+      return;
+    }
+    const merged=mergePatientsTwoWay(patients,incoming);
+    for(const p of merged){
+      const remote=incoming.find(x=>String(x.id)===String(p.id));
+      const localPhotos=getStoredPhotos(p.id);
+      const remotePhotos=remote||{};
+      const patientManifest={
+        lab:Array.isArray(p?.labPhotos)?p.labPhotos:[],
+        rad:Array.isArray(p?.radPhotos)?p.radPhotos:[]
+      };
+      const mergedPhotos={
+        lab:photoMergeMap(photoMergeMap(localPhotos.lab,patientManifest.lab,"lab"),remotePhotos.labPhotos,"lab"),
+        rad:photoMergeMap(photoMergeMap(localPhotos.rad,patientManifest.rad,"rad"),remotePhotos.radPhotos,"rad")
+      };
+      setStoredPhotos(p.id,mergedPhotos);
+    }
+    patients=merged;
+    const driveDrugs=(r.data&&r.data.drugs&&typeof r.data.drugs==="object")?r.data.drugs:{};
+    if(Object.keys(driveDrugs).length) drugs={...defaults,...driveDrugs};
+    save();
+    renderPatients();renderDrugs();
+    alert("Data pasien dan foto berhasil disinkronkan. Foto yang berstatus terhapus tetap disimpan sebagai tombstone sehingga tidak muncul kembali.");
+  }
+}
+
+const pInput=$("p"), suggestions=$("suggestions");
+function currentLineInfo(){
+  const value=pInput.value, pos=pInput.selectionStart ?? value.length;
+  const start=value.lastIndexOf("\n",pos-1)+1;
+  const end=value.indexOf("\n",pos);
+  return {start,end:end===-1?value.length:end,text:value.slice(start,pos).trim(),pos};
+}
+function showSuggestions(){
+  const info=currentLineInfo(), q=info.text.toLowerCase();
+  if(!q){suggestions.style.display="none";return;}
+  const matches=Object.entries(drugs).filter(([k,v])=>(k+" "+v).toLowerCase().includes(q)).slice(0,8);
+  if(!matches.length){suggestions.style.display="none";return;}
+  suggestions.innerHTML=matches.map(([k,v])=>`<div class="suggestion" data-key="${encodeURIComponent(k)}"><b>${k}</b><span>${v}</span></div>`).join("");
+  suggestions.style.display="block";
+  suggestions.querySelectorAll(".suggestion").forEach(el=>{
+    el.addEventListener("mousedown",e=>e.preventDefault());
+    el.addEventListener("click",()=>{
+      const k=decodeURIComponent(el.dataset.key), full=drugs[k];
+      const value=pInput.value, start=info.start, end=info.end;
+      const before=value.slice(0,start), after=value.slice(end);
+      pInput.value=before+full+after;
+      const cursor=before.length+full.length;
+      pInput.focus();pInput.setSelectionRange(cursor,cursor);
+      suggestions.style.display="none";
+    });
+  });
+}
+pInput.addEventListener("input",showSuggestions);
+pInput.addEventListener("keyup",showSuggestions);
+pInput.addEventListener("click",showSuggestions);
+pInput.addEventListener("focus",showSuggestions);
+pInput.addEventListener("blur",()=>setTimeout(()=>suggestions.style.display="none",180));
+
+$("labPhoto").addEventListener("change",e=>addPhotos("lab",e.target.files));
+$("radPhoto").addEventListener("change",e=>addPhotos("rad",e.target.files));
+$("cpptDate").addEventListener("change",syncDayFromDate);
+$("cpptDay").addEventListener("change",markDayEdited);
+
+
+let photoZoom=1, photoStartDistance=0, photoStartZoom=1;
+let photoZoomTouchReady=false;
+function openZoomPhoto(src,name){
+  if(!src)return;
+  initPhotoZoomTouch();
+  $("photoZoomImage").src=src;
+  $("photoZoomImage").alt=name||"Foto";
+  photoZoom=1;
+  applyPhotoZoom();
+  $("photoZoomModal").classList.add("show");
+}
+function closeZoomPhoto(){
+  $("photoZoomModal").classList.remove("show");
+  $("photoZoomImage").src="";
+  photoZoom=1;
+}
+function zoomPhoto(dir){
+  photoZoom=Math.max(.5,Math.min(5,photoZoom+(dir*.5)));
+  applyPhotoZoom();
+}
+function resetPhotoZoom(){photoZoom=1;applyPhotoZoom()}
+function applyPhotoZoom(){
+  const img=$("photoZoomImage");
+  if(img) img.style.transform=`scale(${photoZoom})`;
+}
+function touchDistance(touches){
+  const a=touches[0],b=touches[1];
+  return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+}
+function initPhotoZoomTouch(){
+  const img=$("photoZoomImage");
+  if(!img || photoZoomTouchReady)return;
+  photoZoomTouchReady=true;
+  img.addEventListener("touchstart",e=>{
+    if(e.touches.length===2){
+      photoStartDistance=touchDistance(e.touches);
+      photoStartZoom=photoZoom;
+      e.preventDefault();
+    }
+  },{passive:false});
+  img.addEventListener("touchmove",e=>{
+    if(e.touches.length===2 && photoStartDistance){
+      const ratio=touchDistance(e.touches)/photoStartDistance;
+      photoZoom=Math.max(.5,Math.min(5,photoStartZoom*ratio));
+      applyPhotoZoom();
+      e.preventDefault();
+    }
+  },{passive:false});
+  img.addEventListener("touchend",e=>{
+    if(e.touches.length<2) photoStartDistance=0;
+  });
+}
+
+let cameraStream=null,cameraType=null;
+async function openCamera(type){
+  cameraType=type;
+  $("cameraTitle").textContent=type==="lab"?"📷 Foto Lab":"📷 Foto Radiologi";
+  $("cameraModal").classList.add("show");
+  try{
+    if(!navigator.mediaDevices?.getUserMedia) throw new Error("unsupported");
+    cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    $("cameraVideo").srcObject=cameraStream;
+  }catch(e){closeCamera();alert("Kamera tidak dapat dibuka. Pastikan aplikasi dibuka melalui HTTPS dan izin Kamera Safari sudah aktif.");}
+}
+function closeCamera(){
+  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
+  $("cameraVideo").srcObject=null;$("cameraModal").classList.remove("show");cameraType=null;
+}
+function takeCameraPhoto(){
+  const v=$("cameraVideo");
+  if(!v.videoWidth){alert("Kamera belum siap.");return;}
+  const c=$("cameraCanvas"),max=1600;let w=v.videoWidth,h=v.videoHeight;
+  if(Math.max(w,h)>max){const s=max/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s);}
+  c.width=w;c.height=h;c.getContext("2d").drawImage(v,0,0,w,h);
+  const id=$("editId").value||"draft",d=getStoredPhotos(id),key=cameraType==="lab"?"lab":"rad";
+  const now=isoNow();
+  d[key].push({photoId:makeId("photo"),fileId:null,name:(key==="lab"?"Foto_Lab_":"Foto_Radiologi_")+Date.now()+".jpg",type:key,data:c.toDataURL("image/jpeg",.8),createdAt:now,updatedAt:now,deleted:false,deletedAt:null});
+  setStoredPhotos(id,d);renderPhotos(id);closeCamera();
+}
+
+function migrateEmbeddedPhotos(){
+  let changed=false;
+  for(const p of patients){
+    const embeddedLab=p.labPhotos||[], embeddedRad=p.radPhotos||[];
+    if(embeddedLab.length||embeddedRad.length){
+      const existing=getStoredPhotos(p.id);
+      const mergedLab=[...(existing.lab||[])];
+      const mergedRad=[...(existing.rad||[])];
+      for(const ph of embeddedLab){
+        const normalized=normalizePhoto({...ph,type:"lab"},"lab");
+        if(normalized.data && !mergedLab.some(e=>e.photoId===normalized.photoId || (e.data && e.data===normalized.data))) mergedLab.push(normalized);
+      }
+      for(const ph of embeddedRad){
+        const normalized=normalizePhoto({...ph,type:"rad"},"rad");
+        if(normalized.data && !mergedRad.some(e=>e.photoId===normalized.photoId || (e.data && e.data===normalized.data))) mergedRad.push(normalized);
+      }
+      setStoredPhotos(p.id,{lab:mergedLab,rad:mergedRad});
+      delete p.labPhotos;delete p.radPhotos;
+      changed=true;
+    }
+  }
+  if(changed) save();
+}
+migrateEmbeddedPhotos();
+
+renderPatients();renderDrugs();setTodayDisplay();updateBulkUI();$("driveStatus").textContent=apiUrl?"URL tersimpan.":"Belum dikonfigurasi.";
+</script>
+
+<div id="photoZoomModal" class="photo-zoom-modal" onclick="if(event.target===this)closeZoomPhoto()">
+  <div class="photo-zoom-toolbar">
+    <button type="button" onclick="zoomPhoto(-1)">−</button>
+    <button type="button" onclick="resetPhotoZoom()">100%</button>
+    <button type="button" onclick="zoomPhoto(1)">+</button>
+    <button type="button" onclick="closeZoomPhoto()">✕</button>
+  </div>
+  <img id="photoZoomImage" class="photo-zoom-image" src="" alt="">
+  <div class="photo-zoom-hint">Tap + untuk memperbesar • − untuk memperkecil • Bisa pinch dengan dua jari di iPhone</div>
+</div>
+<div id="cameraModal" class="camera-modal">
+  <div class="camera-box">
+    <b id="cameraTitle">Ambil Foto</b>
+    <video id="cameraVideo" class="camera-video" autoplay playsinline muted></video>
+    <canvas id="cameraCanvas" style="display:none"></canvas>
+    <div class="camera-controls">
+      <button type="button" class="primary" onclick="takeCameraPhoto()">📸 Ambil Foto</button>
+      <button type="button" class="secondary" onclick="closeCamera()">Tutup</button>
+    </div>
+  </div>
+</div>
+</body></html>
